@@ -49,6 +49,113 @@ $font-awesome: "Font Awesome 5 Free";
   }
 }
 
+@media only screen and (max-width: 768px) {
+  .timeline .timeline-container {
+    padding-left: 25px;
+  }
+}
+
+.timeline .job-projects {
+  margin-top: 8px;
+  font-size: $font-size-smaller;
+
+  span {
+    color: var(--muted);
+  }
+
+  a {
+    color: var(--accent);
+  }
+}
+
+/* === Education cards === */
+// The Fade wrapper sits between the column and the card; stretch it so both cards match in height.
+.edu-col > div {
+  height: 100%;
+}
+
+.edu-card {
+  .edu-card-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .edu-card-icon {
+    font-size: 24px;
+    color: var(--accent);
+  }
+
+  .time {
+    color: var(--muted);
+    font-size: $font-size-smaller;
+  }
+
+  h3 {
+    font-size: 20px;
+    margin: 0 0 8px;
+  }
+
+  .degree {
+    margin-bottom: 6px;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+/* === Project accordion (collapsible project timeline) === */
+.timeline .project-accordion {
+  // Bootstrap 5.3 accordion is driven by CSS vars — map them to the theme.
+  --bs-accordion-bg: transparent;
+  --bs-accordion-color: var(--text);
+  --bs-accordion-border-width: 0;
+  --bs-accordion-btn-color: var(--heading);
+  --bs-accordion-btn-bg: transparent;
+  --bs-accordion-active-color: var(--heading);
+  --bs-accordion-active-bg: transparent;
+  --bs-accordion-btn-focus-box-shadow: none;
+  --bs-accordion-btn-padding-x: 0;
+  --bs-accordion-btn-padding-y: 0;
+  --bs-accordion-body-padding-x: 0;
+  --bs-accordion-body-padding-y: 0.5rem;
+
+  .timeline-container {
+    margin-bottom: 25px;
+  }
+
+  .accordion-button {
+    align-items: flex-start;
+    box-shadow: none;
+
+    &::after {
+      margin-top: 8px;
+    }
+  }
+
+  h3.title {
+    margin: 5px 0 2px;
+  }
+
+  // Clear the sticky header when jumping here from an Experience link.
+  .timeline-container {
+    scroll-margin-top: 90px;
+  }
+
+  .tech p {
+    font-size: $font-size-smaller;
+    color: var(--muted);
+    font-weight: normal;
+  }
+}
+
+// Bootstrap's chevron is a dark SVG; invert it on the dark theme.
+:root[data-theme='dark'] .timeline .project-accordion .accordion-button::after {
+  filter: invert(1);
+}
+
 /* === Social Icons === */
 .social-icons {
   li:not(:last-child) {

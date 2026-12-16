@@ -7,3 +7,5 @@ export { default as Timeline } from './Timeline';
 export { default as Scroller } from './Scroller';
 export { default as ProgressBar } from './ProgressBar';
 export { default as ProjectTimeline } from './ProjectTimeline';
+export { default as CustomAccordion } from './CustomAccordion';
+export { default as ShowMoreText } from './ShowMoreText';
