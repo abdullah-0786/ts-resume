@@ -1,138 +1,94 @@
-type theme = 'primary' | 'secondary' | 'error' | 'info' | 'success' | 'warning' | 'inherit';
-
-// Colors reference theme-aware CSS variables (see _themes.scss) so the bars
-// adapt to light / dark mode.
-function skills(confidence: number): { confidence: number; color: string; theme: theme } {
-  if (confidence >= 85) return { confidence, color: 'var(--bar-primary)', theme: 'primary' };
-  if (confidence >= 60) return { confidence, color: 'var(--bar-secondary)', theme: 'secondary' };
-  if (confidence >= 40) return { confidence, color: 'var(--bar-success)', theme: 'success' };
-  if (confidence >= 20) return { confidence, color: 'var(--bar-warning)', theme: 'warning' };
-  else return { confidence, color: 'var(--bar-error)', theme: 'error' };
+/*
+  Skills, grouped like the CV. Logos are Devicon SVGs (TypeORM, Keycloak, Snowflake from Simple Icons) in public/images/skills/.
+  - `icon`: file name in /images/skills (omit to show a text tile instead).
+  - `invertOnDark`: logo is mostly black, so it is inverted on the dark theme.
+  - `core`: featured as a large tile in "Core stack"; everything else scrolls in the marquee.
+*/
+export interface SkillItem {
+  name: string;
+  icon?: string;
+  invertOnDark?: boolean;
+  core?: boolean;
 }
 
-export default [
+export interface SkillGroup {
+  title: string;
+  items: SkillItem[];
+}
+
+const skillGroups: SkillGroup[] = [
   {
-    name: 'NodeJs',
-    ...skills(75),
+    title: 'Languages',
+    items: [
+      { name: 'TypeScript', icon: 'typescript.svg', core: true },
+      { name: 'JavaScript', icon: 'javascript.svg' },
+      { name: 'SQL' },
+      { name: 'PHP', icon: 'php.svg' },
+    ],
   },
   {
-    name: 'NestJs',
-    ...skills(80),
+    title: 'Backend',
+    items: [
+      { name: 'Node.js', icon: 'nodejs.svg', core: true },
+      { name: 'NestJS', icon: 'nestjs.svg', core: true },
+      { name: 'Express', icon: 'express.svg', invertOnDark: true },
+      { name: 'GraphQL', icon: 'graphql.svg' },
+      { name: 'Socket.IO', icon: 'socketio.svg', invertOnDark: true },
+      { name: 'Microservices' },
+      { name: 'RabbitMQ', icon: 'rabbitmq.svg' },
+      { name: 'Kafka', icon: 'apachekafka.svg', invertOnDark: true },
+      { name: 'Redis', icon: 'redis.svg' },
+      { name: 'Prisma', icon: 'prisma.svg', invertOnDark: true },
+      { name: 'TypeORM', icon: 'typeorm.svg' },
+      { name: 'Sequelize', icon: 'sequelize.svg' },
+      { name: 'Mongoose', icon: 'mongoose.svg' },
+      { name: 'Swagger', icon: 'swagger.svg' },
+      { name: 'Keycloak', icon: 'keycloak.svg', invertOnDark: true },
+      { name: '.NET Core', icon: 'dotnetcore.svg' },
+      { name: 'Entity Framework' },
+    ],
   },
   {
-    name: 'React',
-    ...skills(65),
+    title: 'Frontend',
+    items: [
+      { name: 'React', icon: 'react.svg' },
+      { name: 'Next.js', icon: 'nextjs.svg', invertOnDark: true },
+      { name: 'Redux', icon: 'redux.svg' },
+      { name: 'Bootstrap', icon: 'bootstrap.svg' },
+    ],
   },
   {
-    name: 'Next',
-    ...skills(40),
+    title: 'Databases',
+    items: [
+      { name: 'PostgreSQL', icon: 'postgresql.svg', core: true },
+      { name: 'MySQL', icon: 'mysql.svg' },
+      { name: 'MongoDB', icon: 'mongodb.svg' },
+      { name: 'SQL Server', icon: 'microsoftsqlserver.svg' },
+    ],
   },
   {
-    name: 'Micro Services',
-    ...skills(50),
+    title: 'Cloud & DevOps',
+    items: [
+      { name: 'AWS', icon: 'amazonwebservices.svg', invertOnDark: true, core: true },
+      { name: 'Azure', icon: 'azure.svg' },
+      { name: 'Azure DevOps', icon: 'azuredevops.svg' },
+      { name: 'Docker', icon: 'docker.svg' },
+      { name: 'Firebase', icon: 'firebase.svg' },
+    ],
   },
   {
-    name: 'RabbitMQ',
-    ...skills(30),
+    title: 'Data & BI',
+    items: [{ name: 'Snowflake', icon: 'snowflake.svg' }, { name: 'Holistics' }],
   },
   {
-    name: 'Kafka',
-    ...skills(25),
-  },
-  {
-    name: 'PostgreSql',
-    ...skills(70),
-  },
-  {
-    name: 'MongoDB',
-    ...skills(80),
-  },
-  {
-    name: 'MySql',
-    ...skills(70),
-  },
-  {
-    name: 'Mongo Atlas',
-    ...skills(75),
-  },
-  {
-    name: 'SSMS',
-    ...skills(50),
-  },
-  {
-    name: 'MySql Workbench',
-    ...skills(50),
-  },
-  // {
-  //   name: 'Sequelize',
-  //   ...skills(60),
-  // },
-  // {
-  //   name: 'Socketio',
-  //   ...skills(60),
-  // },
-  // {
-  //   name: 'Twilio',
-  //   ...skills(50),
-  // },
-  // {
-  //   name: 'css',
-  //   ...skills(40),
-  // },
-  // {
-  //   name: 'Bootstrap',
-  //   ...skills(60),
-  // },
-  // {
-  //   name: 'Flexbox',
-  //   ...skills(40),
-  // },
-  {
-    name: 'Prisma',
-    ...skills(75),
-  },
-  {
-    name: 'Mongoose',
-    ...skills(70),
-  },
-  {
-    name: 'TypeORM',
-    ...skills(40),
-  },
-  {
-    name: 'Sequelize',
-    ...skills(40),
-  },
-  {
-    name: 'Firebase',
-    ...skills(50),
-  },
-  {
-    name: 'AWS',
-    ...skills(40),
-  },
-  {
-    name: 'Azure DevOps',
-    ...skills(30),
-  },
-  {
-    name: 'Git',
-    ...skills(65),
-  },
-  {
-    name: 'Postman',
-    ...skills(70),
-  },
-  {
-    name: 'Keycloak',
-    ...skills(40),
-  },
-  {
-    name: '.Net Core',
-    ...skills(30),
-  },
-  {
-    name: 'Entity Framework',
-    ...skills(25),
+    title: 'Tools',
+    items: [
+      { name: 'Git', icon: 'git.svg' },
+      { name: 'Postman', icon: 'postman.svg' },
+      { name: 'DBeaver', icon: 'dbeaver.svg' },
+      { name: 'Sentry', icon: 'sentry.svg', invertOnDark: true },
+    ],
   },
 ];
+
+export default skillGroups;

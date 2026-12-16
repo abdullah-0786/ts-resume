@@ -68,6 +68,206 @@ $font-awesome: "Font Awesome 5 Free";
   }
 }
 
+/* === Skills: featured core stack + endless two-row marquee === */
+.skills-board {
+  .skills-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+
+  // Core stack: large, full-colour tiles.
+  .core-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+
+  .core-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 22px 10px 16px;
+    border-radius: 14px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    .skill-logo,
+    .skill-initials {
+      width: 56px;
+      height: 56px;
+      margin-bottom: 6px;
+    }
+
+    .skill-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--heading);
+    }
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+  }
+
+  .skill-group-caption {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  // Marquee rows: the track holds the row twice and slides by -50% for a seamless loop.
+  .marquee {
+    overflow: hidden;
+    padding: 4px 0;
+    // Fade the edges so tiles glide in and out instead of being cut off.
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+
+    & + .marquee {
+      margin-top: 10px;
+    }
+
+    &:hover .marquee-track {
+      animation-play-state: paused;
+    }
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: skills-marquee linear infinite; // duration set inline from the row length
+  }
+
+  .marquee-reverse .marquee-track {
+    animation-direction: reverse;
+  }
+
+  .marquee-group {
+    display: flex;
+    gap: 12px;
+    padding-right: 12px; // keeps the gap between the two copies equal to the others
+  }
+
+  .skill-tile {
+    width: 104px;
+    flex: 0 0 auto;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 6px 10px;
+    border-radius: 12px;
+    background: var(--surface-alt);
+    transition: background-color 0.2s ease;
+
+    img,
+    .skill-initials {
+      filter: grayscale(1);
+      opacity: 0.65;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+
+    &:hover {
+      img,
+      .skill-initials {
+        filter: none;
+        opacity: 1;
+      }
+
+      .skill-name {
+        color: var(--heading);
+      }
+    }
+  }
+
+  .skill-logo {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      max-width: 100%;
+      max-height: 100%;
+    }
+  }
+
+  .skill-initials {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--accent-text);
+    background: var(--accent);
+  }
+
+  .skill-name {
+    font-size: 13px;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--text);
+    transition: color 0.2s ease;
+  }
+}
+
+@keyframes skills-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+// Respect reduced-motion: no scrolling, just wrap the tiles (and hide the duplicate copy).
+@media (prefers-reduced-motion: reduce) {
+  .skills-board {
+    .marquee {
+      mask-image: none;
+      -webkit-mask-image: none;
+    }
+
+    .marquee-track {
+      animation: none;
+      width: auto;
+    }
+
+    .marquee-group {
+      flex-wrap: wrap;
+
+      &[aria-hidden='true'] {
+        display: none;
+      }
+    }
+  }
+}
+
+// Mostly-black logos: invert on the dark theme (hue-rotate keeps any coloured parts close to their hue).
+:root[data-theme='dark'] .skills-board img.invert-on-dark {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+:root[data-theme='dark'] .skills-board .skill-tile img.invert-on-dark {
+  filter: invert(1) hue-rotate(180deg) grayscale(1);
+}
+
+:root[data-theme='dark'] .skills-board .skill-tile:hover img.invert-on-dark {
+  filter: invert(1) hue-rotate(180deg);
+}
+
 /* === Education cards === */
 // The Fade wrapper sits between the column and the card; stretch it so both cards match in height.
 .edu-col > div {
