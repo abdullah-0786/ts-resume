@@ -61,7 +61,7 @@ function About() {
             </Col>
           </Row>
         </Col>
-        <Col md={10} className="triangle-left-md triangle-top-sm">
+        <Col md={10} className="triangle-top-sm">
           <div className="rounded bg-white shadow-dark padding-30">
             <Row>
               <Col md={9} style={{ display: 'inline-grid', alignContent: 'space-between' }}>

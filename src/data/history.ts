@@ -15,6 +15,23 @@ const history = {
       description: '<p>Graduated with a CGPA of 3.55</p>',
     },
   ],
+  // Shown beside Education. `description` is optional HTML (e.g. what it was awarded for).
+  achievements: [
+    {
+      id: 1,
+      period: '2024',
+      title: 'Certificate of Recognition',
+      issuer: 'Koderlabs',
+      description: '',
+    },
+    {
+      id: 2,
+      period: '2022',
+      title: 'Certificate of Recognition',
+      issuer: 'Concave Ventures',
+      description: '',
+    },
+  ],
   career: [
     {
       id: 1,

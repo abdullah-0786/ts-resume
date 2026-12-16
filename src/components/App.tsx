@@ -16,10 +16,10 @@ function App() {
           <About />
           <Container>
             <Row>
-              <Col md={6}>
+              <Col md={12}>
                 <Experience />
               </Col>
-              <Col md={6}>
+              <Col md={12}>
                 <Education />
               </Col>
             </Row>

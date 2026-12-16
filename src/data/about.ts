@@ -12,26 +12,10 @@ const about = {
   // Colors reference theme-aware CSS variables (see _themes.scss) so the bars
   // adapt to light / dark mode.
   skills: [
-    {
-      name: 'Javascript',
-      confidence: 90,
-      color: 'var(--bar-warning)',
-    },
-    {
-      name: 'Typescript',
-      confidence: 80,
-      color: 'var(--bar-primary)',
-    },
-    {
-      name: 'MongoDB',
-      confidence: 83,
-      color: 'var(--bar-success)',
-    },
-    {
-      name: 'Python',
-      confidence: 40,
-      color: 'var(--bar-info)',
-    },
+    { name: 'TypeScript', confidence: 80, color: 'var(--bar-primary)' },
+    { name: 'NestJS', confidence: 80, color: 'var(--bar-error)' },
+    { name: 'PostgreSQL', confidence: 70, color: 'var(--bar-info)' },
+    { name: 'AWS', confidence: 40, color: 'var(--bar-warning)' },
   ],
   statistics: [
     {

@@ -27,11 +27,19 @@
 \usepackage{latexsym}
 \usepackage{marvosym}
 \usepackage[empty]{fullpage}
+\usepackage{array}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Syed Abdullah Faisal - Senior Software Engineer - Resume},
+  pdfauthor={Syed Abdullah Faisal},
+  pdfsubject={Resume},
+  pdfkeywords={Senior Software Engineer, Backend, Full-Stack, NestJS, Node.js, TypeScript, PostgreSQL, AWS, React}
+}
 
 \usepackage[english]{babel}
 \usepackage{needspace}
 
+\usepackage[T1]{fontenc}  % real glyphs for _ < > so copied/parsed text is exact
 \input glyphtounicode
 \pdfgentounicode=1   % ensures generated PDF is ATS/Unicode readable
 
@@ -54,9 +62,10 @@
 \raggedright{}
 
 %---------- SECTION STYLE ----------
+\definecolor{accent}{RGB}{0,51,153}
 \titleformat{\section}
   {\scshape\large}{}
-  {0em}{\color{blue}}[\color{black}\titlerule\vspace{2pt}]
+  {0em}{\color{accent}}[\color{black}\titlerule\vspace{2pt}]
 \titlespacing*{\section}{0pt}{3pt}{2pt}
 
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
@@ -70,7 +79,7 @@
 
 \newcommand{\resumeSectionType}[3]{
   \item\begin{tabular*}{0.96\textwidth}[t]{
-    p{0.16\linewidth}p{0.02\linewidth}p{0.82\linewidth}
+    p{0.16\linewidth}p{0.02\linewidth}>{\raggedright\arraybackslash}p{0.82\linewidth}
   }
     \textbf{#1} & #2 & #3
   \end{tabular*}\vspace{-2pt}
@@ -114,7 +123,7 @@
 %----------- SUMMARY -----------
 \section{Summary}
 \small{
-Full-Stack Software Engineer with 5+ years building and scaling web applications and backend services in the JavaScript/TypeScript ecosystem. Strong in NestJS, Node.js, and React with deep PostgreSQL, data engineering, and AWS experience; proven at leading backend teams and migrating production databases.
+Senior Software Engineer with 5+ years building backend services and full-stack web applications in TypeScript and Node.js. Specialize in \textbf{NestJS}, \textbf{PostgreSQL}, and \textbf{AWS}, with hands-on data work: production database recovery, query tuning, and BI reporting in Snowflake and Holistics. Currently leading a backend team at Koderlabs while pursuing an MS in Data Science.
 }
 \vspace{2pt}
 
@@ -126,8 +135,8 @@ Full-Stack Software Engineer with 5+ years building and scaling web applications
   \resumeSectionType{Frontend}{:}{React, Next.js, Redux, React Router}
   \resumeSectionType{Databases}{:}{PostgreSQL, MySQL, MongoDB, SQL Server}
   \resumeSectionType{Cloud \& \mbox{DevOps}}{:}{AWS (EC2, S3, Elastic Beanstalk, Lambda, CloudWatch, ElastiCache, RDS, CloudFront), Azure (\mbox{DevOps}, Functions, Blob Storage), Docker}
-  \resumeSectionType{Data \& BI}{:}{Snowflake, Holistics, SQL Query Optimization}
-  \resumeSectionType{Tools}{:}{Git, Postman, DBeaver, Sentry, Firebase, VS Code}
+  \resumeSectionType{Data \& BI}{:}{Snowflake, Holistics, SQL Query Optimization, Data Migration}
+  \resumeSectionType{Tools}{:}{Git, Postman, DBeaver, Sentry, Firebase, Braze}
 \resumeHeadingListEnd{}
 
 %----------- EXPERIENCE -----------
@@ -136,37 +145,34 @@ Full-Stack Software Engineer with 5+ years building and scaling web applications
   \resumeQuadHeading{Senior Software Engineer}{Aug 2023 -- Present}
   {Koderlabs}{Onsite -- Karachi, Pakistan}
   \resumeItemListStart{}
-    \resumeItem{Design and maintain backend services and REST APIs in \textbf{NestJS} and \textbf{TypeScript} with \textbf{Prisma} over \textbf{PostgreSQL} for Spruce, a property-management and home-services platform.}
-    \resumeItem{Refactored a high-volume booking-generation process to handle 5,000-record runs in 500-row transactional chunks, removing an O(n\textsuperscript{2}) lookup and reducing database connection-pool pressure.}
+    \resumeItem{Lead the backend team for \textbf{Spruce}, a property-management and home-services platform: plan and assign work, review code, and set engineering standards for services built in \textbf{NestJS}, \textbf{TypeScript}, \textbf{Prisma}, and \textbf{PostgreSQL}.}
+    \resumeItem{Re-engineered the high-volume booking-generation job to process 5,000-record runs in 500-row transactional batches, eliminating an O(n\textsuperscript{2}) lookup and relieving database connection-pool pressure.}
     \resumeItem{Recovered and migrated production \textbf{PostgreSQL} databases from custom-format binary dumps using \textbf{pg\_restore}, including per-table recovery of a partially truncated archive spanning 30+ tables.}
     \resumeItem{Ported 15+ analytics reports from \textbf{Snowflake} to \textbf{PostgreSQL} in \textbf{Holistics} BI, resolving join fan-out with \texttt{DISTINCT ON} and pre-aggregated CTEs for accurate metrics.}
     \resumeItem{Deployed and operated applications on \textbf{AWS} (Elastic Beanstalk, Lambda, RDS, S3, CloudWatch), upgrading Lambda Node.js runtimes and defining an RDS snapshot and backup strategy.}
-    \resumeItem{Led the backend team, managing tasks, reviewing code, and enforcing development best practices; implemented real-time features using \textbf{socket events}.}
+    \resumeItem{Built event-driven features: \textbf{Braze} email and push notifications, \textbf{Lambda}-triggered image-thumbnail generation, scheduled payment settlement ahead of booking dates, and real-time updates over \textbf{WebSockets}.}
   \resumeItemListEnd{}
 
   \resumeQuadHeading{Software Engineer}{Mar 2021 -- Aug 2023}
   {Concave Ventures}{Onsite -- Karachi, Pakistan}
   \resumeItemListStart{}
-    \resumeItem{Built and shipped full-stack web applications across agritech, e-commerce, and CRM domains on the \textbf{MERN} and \textbf{.NET} stacks, owning back-end APIs, database design, and front-end UI.}
-    \resumeItem{Designed REST APIs with \textbf{Keycloak}/JWT auth and \textbf{Swagger} docs; built reporting with \textbf{Mongoose} pipelines and SQL stored procedures; integrated payment/courier services and serverless jobs (\textbf{Azure} Functions, \textbf{Node-cron}).}
+    \resumeItem{Shipped 4 full-stack products across agritech, e-commerce, and fintech CRM on the \textbf{MERN} and \textbf{.NET} stacks, owning API design, database schema, and front-end UI.}
+    \resumeItem{Developed \textbf{NayaPay Helpdesk}, a multi-role CRM that automates the customer dispute lifecycle, using \textbf{.NET}, \textbf{Entity Framework}, and \textbf{SQL Server}; added SLA reminder emails and stored-procedure reports for operations teams.}
+    \resumeItem{Built a B2C e-commerce store in \textbf{Next.js} with server-side rendering for faster page loads and SEO; integrated TCS and Movex courier services, transactional emails, and CSV bulk product import/export.}
   \resumeItemListEnd{}
 \resumeHeadingListEnd{}
 
 %----------- PROJECTS -----------
 
-\section{Projects}
+\section{Selected Projects}
 \resumeHeadingListStart{}
-  \resumeProjectHeading{Spruce}{NestJS, Prisma, PostgreSQL, AWS, Holistics, Snowflake}
-  \resumeItemListStart{}
-    \resumeItem{Property-management and home-services platform. Integrated \textbf{Braze} for emails and notifications, \textbf{AWS} trigger functions for image-thumbnail generation, and cron jobs for payment settlements before booking dates.}
-  \resumeItemListEnd{}
   \resumeProjectHeading{RxPak}{NestJS, Prisma, PostgreSQL, AWS}
   \resumeItemListStart{}
-    \resumeItem{E-commerce platform for medical products. Single-handedly built the backend with \textbf{NestJS}, \textbf{Prisma}, and \textbf{PostgreSQL}; integrated \textbf{PowerTranz} payment processing and \textbf{AWS} serverless functions for delivery-status updates and low-stock refill reminders.}
+    \resumeItem{E-commerce platform for medical products. Built the entire backend solo with \textbf{NestJS}, \textbf{Prisma}, and \textbf{PostgreSQL}; integrated \textbf{PowerTranz} payment processing and \textbf{AWS Lambda} functions for delivery-status updates and low-stock refill reminders.}
   \resumeItemListEnd{}
   \resumeProjectHeading{Kisaan Madadgar}{TypeScript, NestJS, React, MongoDB, Azure}
   \resumeItemListStart{}
-    \resumeItem{Agritech platform helping farmers make informed crop and livestock decisions. Built the back-end and database with \textbf{NestJS} and \textbf{Mongoose}; implemented \textbf{Keycloak} authentication, Mongoose aggregation pipelines with \textbf{Swagger} docs, \textbf{Node-cron} with \textbf{Firebase} notifications, and \textbf{Azure} Functions for serverless tasks.}
+    \resumeItem{Agritech platform helping farmers make informed crop and livestock decisions. Designed the backend and database with \textbf{NestJS} and \textbf{MongoDB}; implemented \textbf{Keycloak} authentication, aggregation-pipeline reporting, \textbf{Swagger} API docs, scheduled \textbf{Firebase} push notifications, and \textbf{Azure Functions} for serverless jobs.}
   \resumeItemListEnd{}
 \resumeHeadingListEnd{}
 
